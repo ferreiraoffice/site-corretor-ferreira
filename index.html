@@ -300,7 +300,7 @@ border-radius:999px;padding:9px 18px;cursor:pointer;min-height:42px;display:inli
 .light .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,20,22,.8);color:#fff;font-size:1.3rem;cursor:pointer;z-index:2}
 .light .prev{left:16px}.light .next{right:16px}
 .light .x{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,20,22,.8);color:#fff;font-size:1.2rem;cursor:pointer;z-index:2}
-.light .cap{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:var(--mut)}
+.light .cap{position:absolute;bottom:20px;left:0;right:0;padding:0 80px;text-align:center;color:var(--mut)}
 table.mcmv{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0}
 table.mcmv th,table.mcmv td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right;color:var(--mut)}
 table.mcmv th{color:var(--dim);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
@@ -3067,7 +3067,7 @@ function campDiasTxt(ate){
   +'<div class="camp-track" id="campTrack">'
   +lista.map(function(c,i){
     return '<article class="camp-slide" role="group" aria-roledescription="campanha" aria-label="'+(i+1)+' de '+lista.length+': '+esc(c.titulo)+'">'
-    +'<div class="camp-art" data-camp-zoom="'+i+'" title="Ampliar a arte da campanha">'
+    +'<div class="camp-art" data-camp-zoom="'+i+'" role="button" tabindex="0" aria-label="Ampliar a arte da campanha: '+esc(c.titulo)+'" title="Ampliar a arte da campanha">'
     +'<img class="bg" src="'+c.img+'" alt="" aria-hidden="true" draggable="false">'
     +'<img class="fg" src="'+c.img+'" alt="'+esc(c.alt)+'" draggable="false"'+(i>0?' loading="lazy"':'')+'>'
     +'<span class="camp-pill"><b>'+esc(campDiasTxt(c.ate))+'</b> · até '+campDataTxt(c.ate).slice(0,5)+'</span>'
@@ -3110,7 +3110,7 @@ function campDiasTxt(ate){
   });
   slides.forEach(function(s,j){
    s.setAttribute('aria-hidden',j===idx?'false':'true');
-   s.querySelectorAll('a,button').forEach(function(el){
+   s.querySelectorAll('a,button,[data-camp-zoom]').forEach(function(el){
     if(j===idx)el.removeAttribute('tabindex');else el.setAttribute('tabindex','-1');
    });
   });
@@ -3152,26 +3152,35 @@ function campDiasTxt(ate){
  document.addEventListener('visibilitychange',function(){
   if(document.hidden)para();else gira();
  });
- /* arrastar com dedo ou mouse */
- var arrastando=false,inicioX=0,deltaX=0,mexeu=false;
+ /* arrastar com dedo ou mouse.
+    NÃO capturar o ponteiro no pointerdown: a captura muda o alvo do clique
+    para o viewport e o toque simples na arte (ampliar), nos botões e no
+    "Ver o empreendimento" deixa de ser reconhecido. A captura só entra
+    depois que o arrasto passa do limiar — toque sem arrastar continua
+    sendo clique normal em quem foi tocado. */
+ var arrastando=false,inicioX=0,deltaX=0,mexeu=false,ponteiroId=null,capturado=false;
  view.addEventListener('pointerdown',function(e){
   if(e.pointerType==='mouse'&&e.button!==0)return;
-  arrastando=true;mexeu=false;inicioX=e.clientX;deltaX=0;
+  arrastando=true;mexeu=false;capturado=false;ponteiroId=e.pointerId;
+  inicioX=e.clientX;deltaX=0;
   para();
-  try{view.setPointerCapture(e.pointerId)}catch(err){}
  });
  view.addEventListener('pointermove',function(e){
-  if(!arrastando)return;
+  if(!arrastando||e.pointerId!==ponteiroId)return;
   deltaX=e.clientX-inicioX;
   if(Math.abs(deltaX)>6)mexeu=true;
   if(mexeu){
+   if(!capturado){
+    capturado=true;
+    try{view.setPointerCapture(e.pointerId)}catch(err){}
+   }
    track.classList.add('drag');
    track.style.transform='translateX(calc('+(-idx*100)+'% + '+deltaX+'px))';
   }
  });
- function solta(){
-  if(!arrastando)return;
-  arrastando=false;
+ function solta(e){
+  if(!arrastando||(e&&e.pointerId!==undefined&&e.pointerId!==ponteiroId))return;
+  arrastando=false;ponteiroId=null;capturado=false;
   track.classList.remove('drag');
   if(mexeu&&Math.abs(deltaX)>48)go(idx+(deltaX<0?1:-1));
   else go(idx);
@@ -3180,16 +3189,28 @@ function campDiasTxt(ate){
  }
  view.addEventListener('pointerup',solta);
  view.addEventListener('pointercancel',solta);
- /* clique depois de arrastar não abre nada; clique na arte amplia */
+ function ampliaArte(art){
+  openLight(lista.map(function(c){return{src:c.img,label:c.titulo+' · até '+campDataTxt(c.ate)}}),
+   parseInt(art.dataset.campZoom,10),'Campanhas');
+  pausaERetoma();
+ }
+ /* clique depois de arrastar não abre nada; toque simples na arte amplia */
  view.addEventListener('click',function(e){
   if(mexeu){e.preventDefault();e.stopPropagation();mexeu=false;return}
-  var art=e.target.closest('[data-camp-zoom]');
-  if(art){
-   openLight(lista.map(function(c){return{src:c.img,label:c.titulo+' · até '+campDataTxt(c.ate)}}),
-    parseInt(art.dataset.campZoom,10),'Campanhas');
-   pausaERetoma();
+  var art=e.target.closest?e.target.closest('[data-camp-zoom]'):null;
+  if(!art&&(e.clientX||e.clientY)){
+   /* se algum navegador ainda retargetar o clique para o viewport,
+      resolve a arte pelo ponto tocado */
+   var sob=document.elementFromPoint(e.clientX,e.clientY);
+   if(sob&&sob.closest)art=sob.closest('[data-camp-zoom]');
   }
+  if(art)ampliaArte(art);
  },true);
+ view.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var art=e.target.closest?e.target.closest('[data-camp-zoom]'):null;
+  if(art){e.preventDefault();ampliaArte(art)}
+ });
 })();
 
 /* direcionamento: nenhum botão de contato abre o WhatsApp direto */
