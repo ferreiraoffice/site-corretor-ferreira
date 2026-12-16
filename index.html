@@ -574,7 +574,6 @@ html,body{overflow-x:clip}
 .camp-track.drag{transition:none;cursor:grabbing}
 .camp-slide{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:1.45fr .85fr;-webkit-user-select:none;user-select:none}
 .camp-art{position:relative;overflow:hidden;background:#0d0d0f;min-height:372px;cursor:zoom-in}
-.camp-art[data-camp-destino]{cursor:pointer}
 .camp-art img{pointer-events:none;-webkit-user-drag:none}
 .camp-art .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(30px) brightness(.5) saturate(1.05)}
 .camp-art .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:16px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.55))}
@@ -3003,7 +3002,12 @@ function renderAnuncieCheckout(){
    bolinhas abaixo mostram quantidade e posição. Cada campanha tem data de
    fim (ate) e sai do ar sozinha ao vencer; sem campanha vigente, a seção
    nem aparece. Para subir uma nova: copie a arte para assets/campanhas/ e
-   acrescente um item nesta lista. */
+   acrescente um item nesta lista.
+   REGRA PERMANENTE (Luan, 16/12/2026): nunca repetir a mesma função uma
+   embaixo da outra, em nenhuma tela. Na campanha, o toque na arte SEMPRE
+   amplia a arte em tela cheia ("Toque para ampliar" — tem arte que não dá
+   para ler pequena); "Ver o empreendimento" existe só no botão abaixo.
+   Não criar variação que faça a arte navegar para o detalhe. */
 var CAMPANHAS=[
  {id:'mangara-coffee',img:'assets/fotos/_site/campanhas/mangara-coffee-especial.jpg',
   alt:'Convite do Alta Vista Mangará: coffee especial sábado 19/12 a partir das 10h no stand do Mangará, Av. Graça Aranha, 175, para conhecer o decorado',
@@ -3011,7 +3015,7 @@ var CAMPANHAS=[
   resumo:'Você é nosso convidado especial: sábado, 19/12, a partir das 10h, no stand do Mangará (Av. Graça Aranha, 175). Venha conhecer o decorado, aproveitar condições imperdíveis e saborear um coffee especial preparado para você e sua família.',
   condicao:'Coffee especial do Alta Vista Mangará — sábado 19/12, a partir das 10h, stand do Mangará (Av. Graça Aranha, 175)',
   validadeTxt:'Sábado, <b>19/12/2026</b>, a partir das <b>10h</b> — stand do Mangará, Av. Graça Aranha, 175.',
-  ate:'2026-12-19',imovel:'alta-vista-mangara',toque:'imovel',cta:'Quero participar do coffee',
+  ate:'2026-12-19',imovel:'alta-vista-mangara',cta:'Quero participar do coffee',
   abertura:'Olá, Ferreira! Vi o convite do *coffee especial do Alta Vista Mangará* no site (sábado, 19/12, a partir das 10h, no stand da Av. Graça Aranha, 175) e tenho interesse em conhecer o decorado e agendar minha visita.'},
  {id:'adn-diretoria',img:'assets/fotos/_site/campanhas/adn-diretoria-20.jpg',
   alt:'Arte da ADN e Livon: deu a louca na diretoria ADN, até 20% de desconto no pagamento à vista no Pix ou TED em todos os empreendimentos — Santorini a partir de R$ 264 mil, Douro R$ 283 mil, Liv Mansões R$ 425 mil, Liv Guanabara R$ 358 mil e Siena R$ 246 mil, para vendas assinadas e pagas até o dia 20',
@@ -3063,11 +3067,11 @@ function campDiasTxt(ate){
   +'<div class="camp-track" id="campTrack">'
   +lista.map(function(c,i){
     return '<article class="camp-slide" role="group" aria-roledescription="campanha" aria-label="'+(i+1)+' de '+lista.length+': '+esc(c.titulo)+'">'
-    +'<div class="camp-art" data-camp-zoom="'+i+'"'+(c.toque==='imovel'&&c.imovel?' data-camp-destino="'+c.imovel+'" title="Ver o empreendimento"':' title="Ampliar a arte da campanha"')+'>'
+    +'<div class="camp-art" data-camp-zoom="'+i+'" title="Ampliar a arte da campanha">'
     +'<img class="bg" src="'+c.img+'" alt="" aria-hidden="true" draggable="false">'
     +'<img class="fg" src="'+c.img+'" alt="'+esc(c.alt)+'" draggable="false"'+(i>0?' loading="lazy"':'')+'>'
     +'<span class="camp-pill"><b>'+esc(campDiasTxt(c.ate))+'</b> · até '+campDataTxt(c.ate).slice(0,5)+'</span>'
-    +'<span class="camp-zoom">'+(c.toque==='imovel'&&c.imovel?'Toque para ver o empreendimento':'Toque para ampliar')+'</span>'
+    +'<span class="camp-zoom">Toque para ampliar</span>'
     +'</div>'
     +'<div class="camp-info">'
     +'<p class="kick">'+esc(c.kicker)+'</p>'
@@ -3181,8 +3185,6 @@ function campDiasTxt(ate){
   if(mexeu){e.preventDefault();e.stopPropagation();mexeu=false;return}
   var art=e.target.closest('[data-camp-zoom]');
   if(art){
-   /* campanha com toque:'imovel' (ex.: convite de evento) leva ao detalhe */
-   if(art.dataset.campDestino){location.hash='#/imovel/'+art.dataset.campDestino;return}
    openLight(lista.map(function(c){return{src:c.img,label:c.titulo+' · até '+campDataTxt(c.ate)}}),
     parseInt(art.dataset.campZoom,10),'Campanhas');
    pausaERetoma();
