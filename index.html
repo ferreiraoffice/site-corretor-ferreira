@@ -446,6 +446,57 @@ html,body{overflow-x:clip}
 @media(max-width:1020px){.checkout-grid{grid-template-columns:1fr}}
 .co-sec{margin:14px 0 2px;padding-top:16px;border-top:1px solid var(--line2);font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .co-sec:first-of-type{margin-top:4px;padding-top:0;border-top:0}
+
+/* checkout do Anuncie: formulário em 4 seções numeradas */
+#anForm{gap:0}
+#anForm label.fl{font-size:.8rem;letter-spacing:.1em;color:var(--mut);margin-bottom:8px}
+#anForm input,#anForm select,#anForm textarea{padding:13px 14px;font-size:1rem;border-radius:12px}
+#anForm .moneywrap input{padding-left:42px}
+#anForm textarea{line-height:1.5;resize:vertical}
+#anForm .seg button{min-height:50px;border-radius:12px}
+#anForm .checkline{padding:13px 14px;border-radius:12px;font-size:.95rem}
+.an-intro{margin:0;color:var(--mut);font-size:.95rem;line-height:1.55}
+.an-intro b{color:var(--gold)}
+.an-sec{display:flex;flex-direction:column;gap:16px;margin-top:28px;padding-top:26px;border-top:1px solid var(--line2)}
+.an-sec-head{display:flex;gap:14px;align-items:flex-start}
+.an-sec-head>div{flex:1;min-width:0}
+.an-num{flex:0 0 auto;width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;
+ display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:1rem;line-height:1}
+.an-sec-head h3{font-size:1.18rem;font-weight:800;padding-top:2px}
+.an-sec-head p{margin:3px 0 0;color:var(--dim);font-size:.88rem;line-height:1.45}
+.an-status{margin-left:auto;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;
+ padding:5px 11px;font-size:.72rem;font-weight:700;color:var(--dim);white-space:nowrap;margin-top:4px}
+.an-status.done{color:var(--wa);border-color:rgba(37,211,102,.55)}
+.an-sub{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.72rem;font-weight:800;
+ letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.an-sub::after{content:"";flex:1;height:1px;background:var(--line)}
+.an-specs{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.an-specs>div{min-width:0}
+.an-row-num{display:grid;grid-template-columns:.45fr 1fr;gap:12px}
+.an-row-cid{display:grid;grid-template-columns:1fr .8fr;gap:12px}
+.an-row-num>div,.an-row-cid>div{min-width:0}
+.an-help{font-size:.82rem;color:var(--dim);margin:7px 0 0;line-height:1.45}
+.fld-err{font-size:.85rem;color:#ffb4ae;margin:7px 0 0;line-height:1.4}
+.an-permuta-title{margin:0;font-weight:800;color:var(--tx)}
+.an-resumo{margin-top:30px;border:1px solid var(--line2);border-radius:14px;padding:16px 18px;background:var(--panel2)}
+.an-resumo p{margin:0;color:var(--mut);font-size:.92rem;line-height:1.55}
+.an-resumo p b{color:var(--tx)}
+.an-resumo.ok{border-color:rgba(37,211,102,.55)}
+.an-bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.an-bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:999px;transition:width .3s}
+.an-resumo.ok .an-bar i{background:var(--wa)}
+#anErr{margin-top:16px}
+#anErr ul{margin:8px 0 0;padding-left:18px}
+#anErr li{margin:4px 0}
+#anErr button{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;
+ text-underline-offset:3px;cursor:pointer;text-align:left}
+#anForm button[type=submit]{margin-top:16px;min-height:54px;font-size:1rem;font-weight:800}
+#anForm .an-final-note{margin:12px 0 0;text-align:center}
+@media(max-width:640px){
+ .an-sec-head{gap:11px}
+ .an-num{width:38px;height:38px}
+ .an-status{padding:4px 9px;font-size:.68rem}
+}
 .light .nav{top:auto;bottom:64px;transform:none}
 @media(max-width:640px){
  .renda-nums{grid-template-columns:1fr}
@@ -2387,105 +2438,137 @@ function renderAnuncieCheckout(){
  +'<li>Visitas, negociação e documentação conduzidas por mim, com segurança</li></ul>'
  +'</div></div>'
  +'<div class="co-steps">'
- +'<div><b class="n">01</b><p><b>Você preenche seus dados e os do imóvel</b> — o essencial é nome, telefone, tipo, endereço e valor de venda; se aceita permuta ou financiamento, marque também.</p></div>'
+ +'<div><b class="n">01</b><p><b>Você preenche em 4 partes</b> — seus dados, o imóvel, o endereço e os valores e condições de venda. Só os campos com * são obrigatórios.</p></div>'
  +'<div><b class="n">02</b><p><b>O WhatsApp abre com tudo pronto</b> — é só enviar. Eu confirmo o recebimento com você.</p></div>'
  +'<div><b class="n">03</b><p><b>A gente conversa sobre preço e divulgação</b>, formaliza a autorização de venda e seu imóvel entra no portfólio.</p></div>'
  +'</div></div>'
  +'<div class="box"><form id="anForm" novalidate style="margin-top:0">'
- +'<p class="co-sec">Dados do proprietário</p>'
- +'<div class="fld"><label class="fl" for="anNome">Seu nome completo <span class="req">*</span></label>'
- +'<input id="anNome" autocomplete="name" placeholder="Como te chamo?"></div>'
- +'<div class="fld"><label class="fl" for="anTel">Telefone / WhatsApp <span class="req">*</span></label>'
- +'<input id="anTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex.: (19) 99999-9999"></div>'
- +'<p class="co-sec">Dados do imóvel</p>'
- +'<div class="fld"><label class="fl" for="anTipo">Tipo de imóvel <span class="req">*</span></label>'
- +'<select id="anTipo"><option value="">Selecione o tipo</option>'
+ +'<p class="an-intro">Preencha na ordem, sem pressa. Campos com <b>*</b> são <b>obrigatórios</b>; os marcados como <b>opcional</b> você preenche só se souber — quanto mais completo, melhor eu apresento o seu imóvel.</p>'
+ +'<section class="an-sec" aria-labelledby="anSec1">'
+ +'<div class="an-sec-head"><span class="an-num" aria-hidden="true">1</span><div><h3 id="anSec1">Seus dados</h3><p>Para eu te responder e confirmar o recebimento.</p></div><span class="an-status" data-an-status="1"></span></div>'
+ +'<div class="fld"><label class="fl" for="anNome">Seu nome completo <span class="req" aria-hidden="true">*</span></label>'
+ +'<input id="anNome" autocomplete="name" aria-required="true" aria-describedby="err-anNome" placeholder="Como te chamo?">'
+ +'<p class="fld-err" id="err-anNome" hidden>Informe seu nome completo.</p></div>'
+ +'<div class="fld"><label class="fl" for="anTel">Telefone / WhatsApp <span class="req" aria-hidden="true">*</span></label>'
+ +'<input id="anTel" type="tel" inputmode="tel" autocomplete="tel" aria-required="true" aria-describedby="anTelHelp err-anTel" placeholder="Ex.: (19) 99999-9999">'
+ +'<p class="an-help" id="anTelHelp">Com DDD. É por ele que eu falo com você.</p>'
+ +'<p class="fld-err" id="err-anTel" hidden>Informe um telefone válido com DDD, ex.: (19) 99999-9999.</p></div>'
+ +'</section>'
+ +'<section class="an-sec" aria-labelledby="anSec2">'
+ +'<div class="an-sec-head"><span class="an-num" aria-hidden="true">2</span><div><h3 id="anSec2">O imóvel</h3><p>Só o tipo é obrigatório; o restante ajuda a apresentar bem.</p></div><span class="an-status" data-an-status="2"></span></div>'
+ +'<div class="fld"><label class="fl" for="anTipo">Tipo de imóvel <span class="req" aria-hidden="true">*</span></label>'
+ +'<select id="anTipo" aria-required="true" aria-describedby="err-anTipo"><option value="">Selecione o tipo</option>'
  +'<option>Casa</option><option>Apartamento</option><option>Apartamento garden</option>'
  +'<option>Cobertura</option><option>Sobrado</option><option>Lote</option>'
- +'<option>Ponto comercial</option><option>Galpão</option><option>Outro</option></select></div>'
- +'<div class="f2eq">'
+ +'<option>Ponto comercial</option><option>Galpão</option><option>Outro</option></select>'
+ +'<p class="fld-err" id="err-anTipo" hidden>Selecione o tipo do imóvel.</p></div>'
+ +'<p class="an-sub">Medidas e vagas <span class="opt">· tudo opcional</span></p>'
+ +'<div class="an-specs">'
  +'<div class="fld"><label class="fl" for="anDorms">Dormitórios</label>'
  +'<input id="anDorms" type="number" inputmode="numeric" min="0" max="30" placeholder="Ex.: 3"></div>'
  +'<div class="fld"><label class="fl" for="anSuites">Suítes</label>'
- +'<input id="anSuites" type="number" inputmode="numeric" min="0" max="30" placeholder="Ex.: 1"></div></div>'
- +'<div class="f2eq">'
+ +'<input id="anSuites" type="number" inputmode="numeric" min="0" max="30" placeholder="Ex.: 1"></div>'
  +'<div class="fld"><label class="fl" for="anBanh">Banheiros</label>'
  +'<input id="anBanh" type="number" inputmode="numeric" min="0" max="30" placeholder="Ex.: 2"></div>'
  +'<div class="fld"><label class="fl" for="anVagas">Vagas</label>'
- +'<input id="anVagas" type="number" inputmode="numeric" min="0" max="30" placeholder="Ex.: 2"></div></div>'
- +'<label class="checkline"><input type="checkbox" id="anVagaCoberta"> Vaga coberta</label>'
- +'<div class="f2eq">'
- +'<div class="fld"><label class="fl" for="anArea">Área total (m²)</label>'
- +'<input id="anArea" inputmode="decimal" autocomplete="off" placeholder="Ex.: 120"></div>'
- +'<div class="fld"><label class="fl" for="anIptu">Valor do IPTU <span class="opt">(se souber)</span></label>'
- +'<div class="moneywrap"><span>R$</span><input id="anIptu" inputmode="numeric" autocomplete="off" placeholder="Ex.: 1.200"></div></div></div>'
- +'<div class="fld"><label class="fl" for="anValor">Valor de venda <span class="req">*</span></label>'
- +'<div class="moneywrap"><span>R$</span><input id="anValor" inputmode="numeric" autocomplete="off" placeholder="Ex.: 500.000"></div>'
- +'<p class="note" id="anComissao" style="margin-top:8px" aria-live="polite">Comissão de intermediação: 6% sobre o valor da venda, paga só no fechamento.</p></div>'
- +'<p class="co-sec">Condições de venda <span class="opt">(opcional)</span></p>'
- +'<div class="f2eq">'
- +'<div class="fld"><label class="fl">Valor negociável?</label>'
+ +'<input id="anVagas" type="number" inputmode="numeric" min="0" max="30" placeholder="Ex.: 2"></div>'
+ +'</div>'
+ +'<label class="checkline"><input type="checkbox" id="anVagaCoberta"> A vaga é coberta</label>'
+ +'<div class="fld"><label class="fl" for="anArea">Área total (m²) <span class="opt">· opcional</span></label>'
+ +'<input id="anArea" inputmode="decimal" autocomplete="off" aria-describedby="anAreaHelp" placeholder="Ex.: 120">'
+ +'<p class="an-help" id="anAreaHelp">Se for apartamento, informe a área privativa.</p></div>'
+ +'<p class="an-sub">Descrição</p>'
+ +'<div class="fld"><label class="fl" for="anCarac">Características do imóvel <span class="opt">· opcional</span></label>'
+ +'<textarea id="anCarac" rows="3" placeholder="Ex.: andar alto, varanda gourmet, quintal, condomínio fechado, perto de escola…"></textarea></div>'
+ +'<div class="fld"><label class="fl" for="anLazer">Itens da área de lazer <span class="opt">· opcional</span></label>'
+ +'<textarea id="anLazer" rows="2" placeholder="Ex.: piscina, academia, salão de festas, portaria 24h…"></textarea></div>'
+ +'</section>'
+ +'<section class="an-sec" aria-labelledby="anSec3">'
+ +'<div class="an-sec-head"><span class="an-num" aria-hidden="true">3</span><div><h3 id="anSec3">Endereço</h3><p>Endereço completo do imóvel que vai ser anunciado.</p></div><span class="an-status" data-an-status="3"></span></div>'
+ +'<div class="fld"><label class="fl" for="anRua">Rua <span class="req" aria-hidden="true">*</span></label>'
+ +'<input id="anRua" autocomplete="address-line1" aria-required="true" aria-describedby="err-anRua" placeholder="Ex.: Rua das Palmeiras">'
+ +'<p class="fld-err" id="err-anRua" hidden>Informe a rua do imóvel.</p></div>'
+ +'<div class="an-row-num">'
+ +'<div class="fld"><label class="fl" for="anNumero">Número <span class="req" aria-hidden="true">*</span></label>'
+ +'<input id="anNumero" autocomplete="address-line2" aria-required="true" aria-describedby="err-anNumero" placeholder="Ex.: 123">'
+ +'<p class="fld-err" id="err-anNumero" hidden>Informe o número.</p></div>'
+ +'<div class="fld"><label class="fl" for="anBairro">Bairro <span class="req" aria-hidden="true">*</span></label>'
+ +'<input id="anBairro" autocomplete="address-level3" aria-required="true" aria-describedby="err-anBairro" placeholder="Ex.: Parque Prado">'
+ +'<p class="fld-err" id="err-anBairro" hidden>Informe o bairro.</p></div>'
+ +'</div>'
+ +'<div class="an-row-cid">'
+ +'<div class="fld"><label class="fl" for="anCidade">Cidade <span class="req" aria-hidden="true">*</span></label>'
+ +'<input id="anCidade" autocomplete="address-level2" aria-required="true" aria-describedby="err-anCidade" placeholder="Ex.: Campinas">'
+ +'<p class="fld-err" id="err-anCidade" hidden>Informe a cidade.</p></div>'
+ +'<div class="fld"><label class="fl" for="anCep">CEP <span class="req" aria-hidden="true">*</span></label>'
+ +'<input id="anCep" inputmode="numeric" autocomplete="postal-code" maxlength="9" aria-required="true" aria-describedby="err-anCep" placeholder="Ex.: 13000-000">'
+ +'<p class="fld-err" id="err-anCep" hidden>Informe um CEP válido, com 8 dígitos.</p></div>'
+ +'</div>'
+ +'</section>'
+ +'<section class="an-sec" aria-labelledby="anSec4">'
+ +'<div class="an-sec-head"><span class="an-num" aria-hidden="true">4</span><div><h3 id="anSec4">Valores e condições de venda</h3><p>O valor de venda é obrigatório. As condições são opcionais — marque só o que já souber.</p></div><span class="an-status" data-an-status="4"></span></div>'
+ +'<div class="fld"><label class="fl" for="anValor">Valor de venda <span class="req" aria-hidden="true">*</span></label>'
+ +'<div class="moneywrap"><span>R$</span><input id="anValor" inputmode="numeric" autocomplete="off" aria-required="true" aria-describedby="anValorHelp err-anValor" placeholder="Ex.: 500.000"></div>'
+ +'<p class="an-help" id="anValorHelp">O preço que você quer pedir. Na avaliação, a gente confere juntos se está no valor de mercado.</p>'
+ +'<p class="note" id="anComissao" style="margin-top:8px" aria-live="polite">Comissão de intermediação: 6% sobre o valor da venda, paga só no fechamento.</p>'
+ +'<p class="fld-err" id="err-anValor" hidden>Informe o valor de venda.</p></div>'
+ +'<div class="fld"><label class="fl" for="anIptu">Valor do IPTU <span class="opt">· opcional</span></label>'
+ +'<div class="moneywrap"><span>R$</span><input id="anIptu" inputmode="numeric" autocomplete="off" aria-describedby="anIptuHelp" placeholder="Ex.: 1.200"></div>'
+ +'<p class="an-help" id="anIptuHelp">Valor anual, se souber — ajuda quem for financiar.</p></div>'
+ +'<p class="an-sub">Condições da negociação</p>'
+ +'<div class="fld"><label class="fl">Valor negociável? <span class="opt">· opcional</span></label>'
  +'<div class="seg" id="anNegociavel" role="group" aria-label="Valor negociável">'
  +'<button type="button" data-v="sim" aria-pressed="false">Sim</button>'
  +'<button type="button" data-v="não" aria-pressed="false">Não</button></div></div>'
- +'<div class="fld"><label class="fl">Aceita financiamento?</label>'
+ +'<div class="fld"><label class="fl">Aceita financiamento? <span class="opt">· opcional</span></label>'
  +'<div class="seg" id="anFinancia" role="group" aria-label="Aceita financiamento">'
  +'<button type="button" data-v="sim" aria-pressed="false">Sim</button>'
- +'<button type="button" data-v="não" aria-pressed="false">Não</button></div></div></div>'
- +'<div class="fld"><label class="fl">Aceita permuta? <span class="opt">— imóvel como parte do pagamento</span></label>'
+ +'<button type="button" data-v="não" aria-pressed="false">Não</button></div>'
+ +'<p class="an-help">Se o comprador puder financiar pelo banco.</p></div>'
+ +'<div class="fld"><label class="fl">Aceita permuta? <span class="opt">· opcional</span></label>'
  +'<div class="seg" id="anPermuta" role="group" aria-label="Aceita permuta">'
  +'<button type="button" data-v="sim" aria-pressed="false">Sim, aceito</button>'
- +'<button type="button" data-v="não" aria-pressed="false">Não, só venda</button></div></div>'
+ +'<button type="button" data-v="não" aria-pressed="false">Não, só venda</button></div>'
+ +'<p class="an-help">Permuta é aceitar outro imóvel como parte do pagamento.</p></div>'
  +'<div class="permuta-box" id="anPermutaBox" hidden>'
- +'<div class="fld"><label class="fl">Quanto aceita em permuta?</label>'
+ +'<div><p class="an-permuta-title">Detalhes da permuta</p>'
+ +'<p class="an-help">Até quanto do valor você aceita receber em outro imóvel?</p></div>'
+ +'<div class="fld"><label class="fl">Informar em</label>'
  +'<div class="seg" id="anPermutaModo" role="group" aria-label="Informar a permuta em valor ou percentual">'
  +'<button type="button" data-v="valor" class="on" aria-pressed="true">Valor em R$</button>'
  +'<button type="button" data-v="pct" aria-pressed="false">Percentual %</button></div></div>'
  +'<div class="fld"><label class="fl" for="anPermutaQtd" id="anPermutaQtdLbl">Valor máximo do imóvel em troca</label>'
  +'<div class="moneywrap"><span id="anPermutaPrefixo">R$</span><input id="anPermutaQtd" inputmode="numeric" autocomplete="off" placeholder="Ex.: 400.000"></div>'
  +'<p class="note" id="anPermutaEquiv" style="margin-top:8px" aria-live="polite"></p></div>'
- +'<div class="fld"><label class="fl" for="anPermutaTipo">Que imóvel aceita em troca? <span class="opt">(tipo e região)</span></label>'
+ +'<div class="fld"><label class="fl" for="anPermutaTipo">Que imóvel aceita em troca? <span class="opt">· opcional</span></label>'
  +'<input id="anPermutaTipo" autocomplete="off" placeholder="Ex.: imóvel de menor valor no Shangri-La"></div>'
- +'<div class="fld"><label class="fl">Aceita volta em dinheiro na diferença?</label>'
+ +'<div class="fld"><label class="fl">Aceita volta em dinheiro na diferença? <span class="opt">· opcional</span></label>'
  +'<div class="seg" id="anPermutaVolta" role="group" aria-label="Aceita volta em dinheiro na diferença">'
  +'<button type="button" data-v="sim" aria-pressed="false">Sim</button>'
  +'<button type="button" data-v="não" aria-pressed="false">Não</button></div></div>'
  +'</div>'
- +'<div class="fld"><label class="fl">Documentação do imóvel</label>'
+ +'<p class="an-sub">Documentação e situação</p>'
+ +'<div class="fld"><label class="fl">Documentação do imóvel <span class="opt">· opcional</span></label>'
  +'<div class="seg seg3" id="anDocs" role="group" aria-label="Documentação do imóvel">'
  +'<button type="button" data-v="em ordem" aria-pressed="false">Em ordem</button>'
  +'<button type="button" data-v="a regularizar" aria-pressed="false">A regularizar</button>'
- +'<button type="button" data-v="não sei" aria-pressed="false">Não sei</button></div></div>'
- +'<div class="fld"><label class="fl">Situação do imóvel</label>'
+ +'<button type="button" data-v="não sei" aria-pressed="false">Não sei</button></div>'
+ +'<p class="an-help">Escritura e matrícula em ordem facilitam o financiamento do comprador. Se não souber, marque “Não sei”.</p></div>'
+ +'<div class="fld"><label class="fl">Estado de conservação <span class="opt">· opcional</span></label>'
  +'<div class="seg seg3" id="anEstado" role="group" aria-label="Estado de conservação do imóvel">'
  +'<button type="button" data-v="reformado" aria-pressed="false">Reformado</button>'
  +'<button type="button" data-v="original" aria-pressed="false">Original</button>'
  +'<button type="button" data-v="precisa de reforma" aria-pressed="false">Precisa de reforma</button></div></div>'
- +'<div class="fld"><label class="fl">Ocupação</label>'
+ +'<div class="fld"><label class="fl">Ocupação <span class="opt">· opcional</span></label>'
  +'<div class="seg seg3" id="anOcupacao" role="group" aria-label="Ocupação do imóvel">'
  +'<button type="button" data-v="ocupado" aria-pressed="false">Ocupado</button>'
  +'<button type="button" data-v="alugado" aria-pressed="false">Alugado</button>'
  +'<button type="button" data-v="vago" aria-pressed="false">Vago</button></div></div>'
- +'<div class="fld"><label class="fl" for="anCarac">Características do imóvel <span class="opt">(opcional)</span></label>'
- +'<textarea id="anCarac" rows="3" placeholder="Ex.: andar alto, varanda gourmet, quintal, condomínio fechado, perto de escola…"></textarea></div>'
- +'<div class="fld"><label class="fl" for="anLazer">Itens da área de lazer <span class="opt">(opcional)</span></label>'
- +'<textarea id="anLazer" rows="2" placeholder="Ex.: piscina, academia, salão de festas, portaria 24h…"></textarea></div>'
- +'<p class="co-sec">Endereço do imóvel</p>'
- +'<div class="fld"><label class="fl" for="anRua">Rua <span class="req">*</span></label>'
- +'<input id="anRua" autocomplete="address-line1" placeholder="Ex.: Rua das Palmeiras"></div>'
- +'<div class="f2eq">'
- +'<div class="fld"><label class="fl" for="anBairro">Bairro <span class="req">*</span></label>'
- +'<input id="anBairro" autocomplete="address-level3" placeholder="Ex.: Parque Prado"></div>'
- +'<div class="fld"><label class="fl" for="anCidade">Cidade <span class="req">*</span></label>'
- +'<input id="anCidade" autocomplete="address-level2" placeholder="Ex.: Campinas"></div></div>'
- +'<div class="f2eq">'
- +'<div class="fld"><label class="fl" for="anNumero">Número <span class="req">*</span></label>'
- +'<input id="anNumero" autocomplete="address-line2" placeholder="Ex.: 123"></div>'
- +'<div class="fld"><label class="fl" for="anCep">CEP <span class="req">*</span></label>'
- +'<input id="anCep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Ex.: 13000-000"></div></div>'
- +'<p class="formerr" id="anErr" role="alert"></p>'
+ +'</section>'
+ +'<div class="an-resumo" id="anResumo" aria-live="polite"><div class="an-bar" aria-hidden="true"><i id="anBarFill"></i></div><p id="anResumoTxt"></p></div>'
+ +'<div class="formerr" id="anErr" role="alert"></div>'
  +'<button class="btn wa" type="submit">Enviar dados pelo WhatsApp</button>'
- +'<p class="note">Abre o WhatsApp com os dados do imóvel prontos — é só enviar. A comissão de 6% é paga só no fechamento da venda.</p>'
+ +'<p class="note an-final-note">Abre o WhatsApp com os dados do imóvel prontos — é só enviar. A comissão de 6% é paga só no fechamento da venda.</p>'
  +'</form></div></div>';
  showOverlayPage();
  document.title='Anunciar meu imóvel · Ferreira';
@@ -2572,35 +2655,79 @@ function renderAnuncieCheckout(){
    :'Comissão de intermediação: 6% sobre o valor da venda, paga só no fechamento.';
   permutaEquiv();
  });
+ /* obrigatórios na ordem do formulário: alimentam o resumo, o selo de
+    cada seção e a validação — uma fonte só, sem divergência */
+ var anTentou=false;
+ var anReq=[
+  {id:'anNome',sec:1,label:'seu nome completo',ok:function(){return !!$('#anNome').value.trim()}},
+  {id:'anTel',sec:1,label:'seu telefone/WhatsApp',ok:function(){return telValido($('#anTel').value.trim())}},
+  {id:'anTipo',sec:2,label:'o tipo do imóvel',ok:function(){return !!$('#anTipo').value}},
+  {id:'anRua',sec:3,label:'a rua do imóvel',ok:function(){return !!$('#anRua').value.trim()}},
+  {id:'anNumero',sec:3,label:'o número do imóvel',ok:function(){return !!$('#anNumero').value.trim()}},
+  {id:'anBairro',sec:3,label:'o bairro do imóvel',ok:function(){return !!$('#anBairro').value.trim()}},
+  {id:'anCidade',sec:3,label:'a cidade do imóvel',ok:function(){return !!$('#anCidade').value.trim()}},
+  {id:'anCep',sec:3,label:'o CEP do imóvel',ok:function(){return $('#anCep').value.replace(/\D/g,'').length===8}},
+  {id:'anValor',sec:4,label:'o valor de venda',ok:function(){return parseMoney($('#anValor').value)>0}}
+ ];
+ function anFaltas(){return anReq.filter(function(r){return !r.ok()})}
+ function anAtualiza(){
+  var faltas=anFaltas(),feitos=anReq.length-faltas.length;
+  $('#anBarFill').style.width=Math.round(feitos/anReq.length*100)+'%';
+  var resumo=$('#anResumo');
+  resumo.classList.toggle('ok',!faltas.length);
+  $('#anResumoTxt').innerHTML=faltas.length
+   ?'<b>'+feitos+' de '+anReq.length+' campos obrigatórios</b> preenchidos. Ainda falta: '
+     +faltas.map(function(r){return r.label}).join(', ')+'.'
+   :'<b>Tudo pronto para enviar.</b> Se quiser, complete os campos opcionais — eles ajudam a vender.';
+  [1,2,3,4].forEach(function(n){
+   var el=document.querySelector('[data-an-status="'+n+'"]');if(!el)return;
+   var f=faltas.filter(function(r){return r.sec===n}).length;
+   el.textContent=f?('faltam '+f+' obrigatório'+(f>1?'s':'')):'✓ completo';
+   el.classList.toggle('done',!f);
+  });
+  if(anTentou){
+   anReq.forEach(function(r){
+    var ok=r.ok(),inp=document.getElementById(r.id),msg=document.getElementById('err-'+r.id);
+    inp.setAttribute('aria-invalid',ok?'false':'true');
+    if(msg)msg.hidden=ok;
+   });
+   /* a lista de erros acompanha o preenchimento, sem ficar desatualizada */
+   var err=$('#anErr');
+   if(faltas.length){
+    err.innerHTML='<b>Falta preencher '+faltas.length+' campo'+(faltas.length>1?'s':'')
+     +' obrigatório'+(faltas.length>1?'s':'')+':</b><ul>'
+     +faltas.map(function(r){
+       return '<li><button type="button" data-an-go="'+r.id+'">'+r.label+'</button></li>'}).join('')
+     +'</ul><p style="margin:8px 0 0">Toque num item para ir direto ao campo.</p>';
+    err.classList.add('show');
+   }else{err.classList.remove('show');err.innerHTML=''}
+  }
+ }
+ $('#anForm').addEventListener('input',anAtualiza);
+ $('#anForm').addEventListener('change',anAtualiza);
+ anAtualiza();
+ $('#anForm').addEventListener('click',function(e){
+  var b=e.target.closest('[data-an-go]');if(!b)return;
+  var el=document.getElementById(b.dataset.anGo);if(!el)return;
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(function(){el.focus({preventScroll:true})},450);
+ });
  $('#anForm').addEventListener('submit',function(e){
   e.preventDefault();
+  anTentou=true;
   var nome=$('#anNome').value.trim(),tel=$('#anTel').value.trim();
   var tipo=$('#anTipo').value;
   var rua=$('#anRua').value.trim(),bairro=$('#anBairro').value.trim(),cidade=$('#anCidade').value.trim();
   var numero=$('#anNumero').value.trim(),cep=$('#anCep').value.trim(),cepDigitos=cep.replace(/\D/g,'');
   var valor=parseMoney($('#anValor').value),iptu=parseMoney($('#anIptu').value);
-  var faltas=[],primeiro=null;
-  function marca(el,ok){el.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!primeiro)primeiro=el}
-  marca($('#anNome'),!!nome);if(!nome)faltas.push('seu nome completo');
-  var telOk=telValido(tel);
-  marca($('#anTel'),telOk);
-  if(!telOk)faltas.push(tel?'um telefone válido com DDD, ex.: (19) 99999-9999':'seu telefone/WhatsApp');
-  marca($('#anTipo'),!!tipo);if(!tipo)faltas.push('o tipo do imóvel');
-  marca($('#anValor'),valor>0);if(!(valor>0))faltas.push('o valor de venda');
-  marca($('#anRua'),!!rua);if(!rua)faltas.push('a rua do imóvel');
-  marca($('#anBairro'),!!bairro);if(!bairro)faltas.push('o bairro do imóvel');
-  marca($('#anCidade'),!!cidade);if(!cidade)faltas.push('a cidade do imóvel');
-  marca($('#anNumero'),!!numero);if(!numero)faltas.push('o número do imóvel');
-  marca($('#anCep'),cepDigitos.length===8);
-  if(cepDigitos.length!==8)faltas.push(cep?'um CEP válido com 8 dígitos':'o CEP do imóvel');
-  var err=$('#anErr');
+  var faltas=anFaltas();
+  anAtualiza();
   if(faltas.length){
-   err.textContent='Falta preencher: '+faltas.join(', ')+'.';
-   err.classList.add('show');
-   if(primeiro)primeiro.scrollIntoView({behavior:'smooth',block:'center'});
+   var primeiro=document.getElementById(faltas[0].id);
+   primeiro.scrollIntoView({behavior:'smooth',block:'center'});
+   setTimeout(function(){primeiro.focus({preventScroll:true})},450);
    return;
   }
-  err.classList.remove('show');err.textContent='';
   function num(sel){var v=$(sel).value.trim();return v===''?null:v}
   var dorms=num('#anDorms'),suites=num('#anSuites'),banh=num('#anBanh'),vagas=num('#anVagas');
   var area=$('#anArea').value.trim(),carac=$('#anCarac').value.trim(),lazer=$('#anLazer').value.trim();
@@ -2614,7 +2741,9 @@ function renderAnuncieCheckout(){
   if(vagas!==null)linhas.push('*Vagas:* '+vagas+($('#anVagaCoberta').checked?' (coberta)':''));
   else if($('#anVagaCoberta').checked)linhas.push('*Vaga coberta:* sim');
   if(area)linhas.push('*Área total:* '+area+' m²');
-  linhas.push('*Valor de venda:* '+money(valor));
+  if(carac)linhas.push('*Características do imóvel:* '+carac);
+  if(lazer)linhas.push('*Itens da área de lazer:* '+lazer);
+  linhas.push('','*Valores e condições de venda:*','*Valor de venda:* '+money(valor));
   if(iptu>0)linhas.push('*Valor do IPTU:* '+money(iptu));
   var condicoes=[];
   if(anSel.negociavel)condicoes.push('*Valor negociável:* '+anSel.negociavel);
@@ -2635,10 +2764,8 @@ function renderAnuncieCheckout(){
   if(anSel.docs)condicoes.push('*Documentação:* '+anSel.docs);
   var situacao=[anSel.estado,anSel.ocupacao].filter(Boolean).join(' · ');
   if(situacao)condicoes.push('*Situação do imóvel:* '+situacao);
-  if(condicoes.length){linhas.push('','*Condições de venda:*');condicoes.forEach(function(c){linhas.push(c)})}
-  if(carac)linhas.push('*Características do imóvel:* '+carac);
-  if(lazer)linhas.push('*Itens da área de lazer:* '+lazer);
-  linhas.push('*Endereço do imóvel:* '+rua+', '+numero+' — '+bairro+', '+cidade+' — CEP '+cepDigitos.slice(0,5)+'-'+cepDigitos.slice(5));
+  condicoes.forEach(function(c){linhas.push(c)});
+  linhas.push('','*Endereço do imóvel:* '+rua+', '+numero+' — '+bairro+', '+cidade+' — CEP '+cepDigitos.slice(0,5)+'-'+cepDigitos.slice(5));
   linhas.push('','Sei que a comissão de intermediação é de *6%* sobre o valor da venda ('+money(Math.round(valor*0.06))+'), conforme a tabela de honorários do CRECI-SP, paga no fechamento, e que o trabalho é formalizado em contrato de intermediação/autorização de venda. Pode me passar os próximos passos?');
   window.open(waLink(linhas.join('\n')),'_blank');
  });
