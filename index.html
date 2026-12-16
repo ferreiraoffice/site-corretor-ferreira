@@ -200,7 +200,7 @@ width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place
 .overlay{display:none;position:relative;z-index:1}
 .overlay.open{display:block}
 .sheet{background:transparent;max-width:1240px;margin:0 auto;position:relative}
-.sheet-in{padding:34px 20px 84px}
+.sheet-in{padding:34px 20px calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .close{border:1px solid var(--line2);background:transparent;color:var(--tx);font:600 .9rem Archivo,sans-serif;
 border-radius:999px;padding:9px 18px;cursor:pointer;margin-bottom:22px}
 .close:hover{border-color:var(--tx);background:rgba(255,255,255,.06)}
@@ -283,7 +283,8 @@ table.mcmv{font-size:.82rem}table.mcmv th,table.mcmv td{padding:8px 4px}}
 /* ===== páginas internas ===== */
 .page{display:none}
 .page.active{display:block}
-.backbar{padding-top:26px}
+.backbar{padding-top:26px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.backbar .share-slot{margin:0}
 .backbar a{color:var(--mut);text-decoration:none;font-weight:600;font-size:.92rem}
 .backbar a:hover{color:var(--tx)}
 .page section.blk{padding-top:34px}
@@ -511,16 +512,11 @@ display:grid;place-items:center;opacity:.85;transition:opacity .2s,border-color 
 background:transparent;color:var(--gold);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.18s}
 .share-ic:hover{border-color:var(--gold);background:rgba(201,164,92,.12);color:var(--tx)}
 .share-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.share-copy{border:0;background:transparent;color:var(--mut);font:600 .8rem Archivo,sans-serif;cursor:pointer;padding:8px 6px;text-decoration:underline;text-underline-offset:3px}
-.share-copy:hover{color:var(--tx)}
 .cacts .share-ic{flex:0 0 42px}
-.dtabs .share-ic,.infotools .share-ic,.camp-acts .share-ic{align-self:center}
-.share-toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);
-background:var(--panel2);color:var(--tx);border:1px solid rgba(201,164,92,.55);border-radius:999px;padding:10px 18px;
-font:600 .88rem Archivo,sans-serif;z-index:90;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow);white-space:nowrap}
-.share-toast.on{opacity:1;transform:translate(-50%,0)}
+.dtabs .share-ic,.infotools .share-ic{align-self:center}
+.dtabs .share-ic{margin-left:auto}
 @media print{
- header,footer,.wafloat,.close,.infotools,.info-cta,.light,.backbar,.camp,.fstage svg,.share-slot,.share-ic,.share-copy,.share-toast{display:none!important}
+ header,footer,.wafloat,.close,.infotools,.info-cta,.light,.backbar,.camp,.fstage svg,.share-slot,.share-ic{display:none!important}
  .fcoin{transform:none!important}
  .fstage img{opacity:1!important}
  body{background:#fff;color:#111;padding:0}
@@ -615,7 +611,6 @@ font:600 .88rem Archivo,sans-serif;z-index:90;opacity:0;pointer-events:none;tran
   </div>
   <div class="grid" id="destGrid"></div>
   <div class="dest-more"><a class="btn" href="#/empreendimentos">Ver todos os empreendimentos →</a></div>
-  <div class="share-slot" data-share-slot="pagina:home" data-share-title="Conhece alguém procurando imóvel em Campinas?" data-share-sub="Envie o site com a mensagem pronta — link, destaques e meu WhatsApp."></div>
  </section>
  <section class="blk wrap home-pro" aria-label="Informações do profissional">
   <div class="sobre">
@@ -701,7 +696,6 @@ font:600 .88rem Archivo,sans-serif;z-index:90;opacity:0;pointer-events:none;tran
     <option value="precoAsc">Menor valor divulgado</option><option value="pronto">Prontos primeiro</option>
    </select></div>
   </div>
-  <div class="share-slot" data-share-slot="pagina:empreendimentos" data-share-title="Enviar esta seleção para um amigo" data-share-sub="O link leva os filtros que você aplicou — a pessoa abre já nesta lista."></div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>
    <h3>Nenhum empreendimento com esses filtros</h3>
@@ -715,7 +709,7 @@ font:600 .88rem Archivo,sans-serif;z-index:90;opacity:0;pointer-events:none;tran
 </div>
 
 <div class="page" data-page="informativos">
- <div class="wrap backbar"><a href="#/">← Início</a></div>
+ <div class="wrap backbar"><a href="#/">← Início</a><div class="share-slot" data-share-slot="pagina:informativos" data-share-title="Compartilhar os informativos"></div></div>
 <section class="blk wrap">
   <div class="sec-head">
    <div><p class="eyebrow">Antes de <b>comprar</b></p><div class="rule"></div>
@@ -723,7 +717,6 @@ font:600 .88rem Archivo,sans-serif;z-index:90;opacity:0;pointer-events:none;tran
    <p>O que eu explico para todo cliente antes da visita: indicação premiada, faixas do Minha Casa Minha Vida, documentos da análise e o relatório do Banco Central.</p>
   </div>
   <div class="info-grid" id="infoGrid"></div>
-  <div class="share-slot" data-share-slot="pagina:informativos" data-share-title="Enviar os informativos para um amigo" data-share-sub="Indica Mais+, Renda x Financiamento, documentos e Registrato — com link direto."></div>
  </section>
 
  
@@ -805,14 +798,13 @@ font:600 .88rem Archivo,sans-serif;z-index:90;opacity:0;pointer-events:none;tran
   </div>
   <div id="favSend" hidden>
    <div class="dest-more"><button class="btn wa" id="favSendBtn" type="button">Enviar meus favoritos no WhatsApp</button></div>
-   <div class="share-slot" data-share-slot="favoritos" data-share-title="Enviar meus favoritos para um amigo" data-share-sub="A mensagem lista cada empreendimento com o link direto dele."></div>
   </div>
  </section>
 
 </div>
 
 <div class="page" data-page="anuncie">
- <div class="wrap backbar"><a href="#/">← Início</a></div>
+ <div class="wrap backbar"><a href="#/">← Início</a><div class="share-slot" data-share-slot="pagina:anuncie" data-share-title="Compartilhar o Anuncie seu imóvel"></div></div>
  <section class="blk wrap">
   <div class="sec-head">
    <div><p class="eyebrow">Vamos fazer <b>parceria?</b></p><div class="rule"></div>
@@ -834,7 +826,6 @@ font:600 .88rem Archivo,sans-serif;z-index:90;opacity:0;pointer-events:none;tran
     <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
      <button class="btn wa" type="button" data-checkout-anuncie="1">Quero anunciar meu imóvel</button>
     </p>
-    <div class="share-slot" data-share-slot="pagina:anuncie" data-share-title="Conhece alguém vendendo imóvel?" data-share-sub="Envie esta página para a pessoa conhecer a parceria."></div>
     <p class="note">É só preencher os dados do imóvel na próxima tela: o WhatsApp abre com tudo pronto para você me enviar.</p>
    </div>
    <div class="parceria-box">
@@ -926,7 +917,6 @@ font:600 .88rem Archivo,sans-serif;z-index:90;opacity:0;pointer-events:none;tran
     <a href="mailto:ferreira.office7@gmail.com">ferreira.office7@gmail.com</a>
     <a href="https://www.instagram.com/ferreira_corretor_imob" target="_blank" rel="noopener">@ferreira_corretor_imob</a></div>
   </div>
-  <div class="share-slot" data-share-slot="pagina:home" data-share-title="Compartilhar o site do Ferreira" data-share-sub="Mensagem pronta no padrão F: link do site, assinatura e WhatsApp."></div>
   <p class="fine">Imagens meramente ilustrativas dos materiais dos empreendimentos. Metragens, disponibilidade, valores e datas de entrega devem ser confirmados no atendimento — agende para saber os valores do dia. As estimativas de financiamento são apenas referência e não constituem promessa de aprovação de crédito.</p>
  </div>
 </footer>
@@ -1121,36 +1111,13 @@ function sharePayload(spec){
 /* Compartilhar é só o ícone: abre o compartilhamento nativo do aparelho com
    a mensagem formatada e o link próprio — a foto da prévia vem do link,
    nada de enviar foto solta. Sem Web Share, cai para o WhatsApp. */
-function shareIconHTML(spec,label,comCopy){
+function shareIconHTML(spec,label){
  var rotulo=label||'Compartilhar';
  return '<button class="share-ic" type="button" data-share-native="'+esc(spec)+'"'
   +' aria-label="'+esc(rotulo)+'" title="'+esc(rotulo)+'">'
   +'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/>'
   +'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>'
-  +'<path d="M8.6 10.7l6.8-4.4M8.6 13.3l6.8 4.4"/></svg></button>'
-  +(comCopy?'<button class="share-copy" type="button" data-copy-link="'+esc(spec)+'">Copiar link</button>':'');
-}
-var shareToastEl=null,shareToastTimer=null;
-function shareToast(txt){
- if(!shareToastEl){shareToastEl=document.createElement('div');
-  shareToastEl.className='share-toast';shareToastEl.setAttribute('role','status');
-  document.body.appendChild(shareToastEl)}
- shareToastEl.textContent=txt;shareToastEl.classList.add('on');
- clearTimeout(shareToastTimer);
- shareToastTimer=setTimeout(function(){shareToastEl.classList.remove('on')},2400);
-}
-function copiarTexto(txt){
- function reserva(){
-  var ta=document.createElement('textarea');
-  ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
-  document.body.appendChild(ta);ta.select();
-  var ok=false;try{ok=document.execCommand('copy')}catch(e){}
-  ta.remove();return ok;
- }
- if(navigator.clipboard&&navigator.clipboard.writeText)
-  return navigator.clipboard.writeText(txt).then(function(){return true},
-   function(){return reserva()});
- return Promise.resolve(reserva());
+  +'<path d="M8.6 10.7l6.8-4.4M8.6 13.3l6.8 4.4"/></svg></button>';
 }
 function compartilharNativo(spec){
  var p=sharePayload(spec);
@@ -1164,14 +1131,10 @@ function compartilharNativo(spec){
 }
 document.addEventListener('click',function(e){
  var nat=e.target.closest('[data-share-native]');
- if(nat){compartilharNativo(nat.dataset.shareNative);return}
- var cp=e.target.closest('[data-copy-link]');
- if(cp){var p=sharePayload(cp.dataset.copyLink);
-  copiarTexto(p.url).then(function(ok){
-   shareToast(ok?'Link copiado ✓':'Não consegui copiar');});}
+ if(nat)compartilharNativo(nat.dataset.shareNative);
 });
 document.querySelectorAll('[data-share-slot]').forEach(function(el){
- el.innerHTML=shareIconHTML(el.dataset.shareSlot,el.dataset.shareTitle,true);
+ el.innerHTML=shareIconHTML(el.dataset.shareSlot,el.dataset.shareTitle);
 });
 /* título e prévia acompanham a página aberta (detalhe, informativo…) */
 var META_PADRAO={titulo:'Ferreira — Consultor Imobiliário em Campinas',
@@ -1623,7 +1586,7 @@ function openDetail(id){
  +'<button class="chip" type="button" data-dtab="plantas">Plantas</button>'
  +'<button class="chip" type="button" data-dtab="mapa">Localização</button>'
  +'<button class="chip'+(favs[it.id]?' on':'')+'" type="button" data-fav="'+it.id+'">♥ Favoritar</button>'
- +shareIconHTML('imovel:'+it.id,'Compartilhar '+it.nome,true)+'</div>'
+ +shareIconHTML('imovel:'+it.id,'Compartilhar '+it.nome)+'</div>'
  +'<div id="dTabBody"></div>'
  +secs
  +'</div><aside class="side">'
@@ -1634,8 +1597,7 @@ function openDetail(id){
  +'<button class="btn wa" type="button" data-checkout-imovel="'+it.id+'">Agende para saber valores</button>'
  +'<p class="note" style="margin:12px 0 0">Antes de abrir o WhatsApp, você responde umas perguntas rápidas sobre o seu perfil e escolhe o dia e o horário da visita — assim já chego na conversa sabendo o que cabe no seu bolso.</p></div>'
  +'<div class="box"><h3>Fale com o corretor</h3>'
- +'<p><b style="color:var(--tx)">Luan Ferreira</b> · CRECI 334363<br>+55 19 98369-2351<br>ferreira.office7@gmail.com</p>'
- +'<button class="btn wa" type="button" data-checkout-imovel="'+it.id+'">Tenho interesse em conhecer e agendar visita</button></div>'
+ +'<p style="margin:0"><b style="color:var(--tx)">Luan Ferreira</b> · CRECI 334363<br>+55 19 98369-2351<br>ferreira.office7@gmail.com</p></div>'
  +'</aside></div>'
  +'<div class="dsec"><h3>Empreendimentos semelhantes</h3><div class="similar">'
  +sims.map(cardHTML).join('')+'</div></div>';
@@ -1802,7 +1764,7 @@ function openInfo(k){
   +(k==='indica'
   ?'<button class="btn wa" type="button" data-checkout-indica="1">Indicar uma pessoa</button>'
   :'<button class="btn wa" type="button" data-checkout-info="'+k+'">Falar no WhatsApp</button>')
-  +shareIconHTML('info:'+k,'Compartilhar '+i.titulo,true)+'</div>'
+  +shareIconHTML('info:'+k,'Compartilhar '+i.titulo)+'</div>'
  +(k==='renda'?'<div id="rendaCalc" style="margin-top:26px"></div>':'')
  +'<div class="info-body">'+i.html+'</div>'
  +(k==='indica'
@@ -2644,7 +2606,6 @@ function campDiasTxt(ate){
     +'<div class="camp-acts">'
     +'<button class="btn wa" type="button" data-checkout-campanha="'+c.id+'">'+esc(c.cta)+'</button>'
     +(c.imovel&&byId(c.imovel)?'<a class="btn" href="#/imovel/'+c.imovel+'">Ver o empreendimento</a>':'')
-    +shareIconHTML('campanha:'+c.id,'Compartilhar esta campanha',true)
     +'</div>'
     +'</div></article>';
    }).join('')
