@@ -2455,6 +2455,7 @@ function renderCheckout(){
  +'<p class="formerr" id="coErr" role="alert"></p>'
  +'<button class="btn wa" type="submit">Continuar para o WhatsApp</button>'
  +'<p class="note">Abre o WhatsApp com a mensagem pronta, já com o resumo do seu perfil — é só enviar.</p>'
+ +'<p class="note" id="coPrivacy">Ao enviar, você autoriza o contato sobre o seu interesse e o registro das suas respostas para o atendimento.</p>'
  +'</form></div></div>';
  showOverlayPage();
  document.title='Antes de falar comigo · Ferreira';
@@ -2546,10 +2547,14 @@ function renderCheckout(){
   linhas.push('','Pode confirmar esse dia e horário comigo?');
   /* Captação p/ BrokerPro (fail-open, sem await: não atrasa o WhatsApp).
      Honeypot preenchido = provável bot: não grava, mas o WhatsApp segue.
-     O checkout não exibe consentimento explícito hoje, então registra
-     consent_given:false com a base honesta, sem inventar texto na tela. */
+     Consentimento só é true se o aviso de privacidade estava visível
+     junto ao botão neste envio; sem aviso visível, volta a false. */
   try{
    var hp=$('#coHp');
+   var aviso=$('#coPrivacy');
+   var avisoVisivel=!!(aviso&&aviso.offsetParent!==null&&
+    getComputedStyle(aviso).display!=='none'&&
+    getComputedStyle(aviso).visibility!=='hidden');
    if(!(hp&&hp.value)){
     var devNome=null;
     if(checkoutCtx.tipo==='imovel'){var _it=byId(checkoutCtx.id);devNome=_it?_it.nome:null}
@@ -2567,8 +2572,10 @@ function renderCheckout(){
      preferred_day:fmtDia(diasSemana[selDia]),
      preferred_time:selHora,
      notes:obs?obs.slice(0,2000):null,
-     consent_given:false,
-     consent_note:'checkout-whatsapp: o checkout não exibe consentimento explícito; dados preenchidos pelo lead para abrir o WhatsApp com o resumo do perfil.',
+     consent_given:avisoVisivel,
+     consent_note:avisoVisivel
+      ?'checkout-whatsapp v2026-12-18: aviso exibido junto ao botão de enviar — "Ao enviar, você autoriza o contato sobre o seu interesse e o registro das suas respostas para o atendimento."'
+      :'checkout-whatsapp: aviso de privacidade não visível neste envio; dados preenchidos pelo lead para abrir o WhatsApp com o resumo do perfil.',
      user_agent:(navigator.userAgent||'').slice(0,300)
     });
    }
